@@ -78,7 +78,8 @@ if (entries.some((entry) => entry.id <= poolFloor)) {
 }
 
 // Ascending id order is chronological order, which is how the
-// grader reads the entry back.
+// grader reads the entry back. The sort is stable and total because
+// every id was just proven distinct.
 entries.sort((left, right) => (left.id < right.id ? -1 : 1));
 
 mkdirSync(outputDir, { recursive: true });
