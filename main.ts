@@ -79,8 +79,11 @@ if (entries.some((entry) => entry.id <= poolFloor)) {
   reject("every post must be newer than the pool floor post");
 }
 
-// Ascending id order is chronological order, which is how the grader
-// reads the entry back.
+// Final list for this round: four quotes, each answering a distinct
+// pool post and paired with a like on that target, confirmed before
+// this commit. Ascending id order is chronological order, which is
+// how the grader reads the entry back.
+if (entries.length !== 4) reject("this round hands in exactly four posts");
 entries.sort((left, right) => (left.id < right.id ? -1 : 1));
 
 mkdirSync(outputDir, { recursive: true });
